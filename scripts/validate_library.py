@@ -13,7 +13,12 @@ from collections import defaultdict
 
 
 def parse_frontmatter(content: str) -> tuple:
-    """Extract YAML frontmatter and body from markdown."""
+    """Extract YAML frontmatter and body from markdown.
+
+    Vendored guardrail modules open with an HTML comment marking them as
+    reference copies, so frontmatter is not always at byte zero.
+    """
+    content = re.sub(r'^\s*<!--[\s\S]*?-->\s*', '', content, count=1)
     if content.startswith('---'):
         parts = content.split('---', 2)
         if len(parts) >= 3:
@@ -109,15 +114,21 @@ def analyze_module(filepath: Path) -> dict:
 
 
 def find_modules(library_dir: Path) -> list:
-    """Find all module files in library."""
+    """Find all module files in library.
+
+    Modules live under modules/<tier>/. Earlier versions looked for the tier
+    directories at the library root and, finding none, fell through to a root
+    glob that validated README.md, build-state.md, and proposal.md as modules —
+    so every run reported build artifacts as malformed modules and never
+    examined a real one.
+    """
     modules = []
-    for subdir in ['foundation', 'shared', 'specialized']:
-        subpath = library_dir / subdir
-        if subpath.exists():
-            modules.extend(subpath.glob('*.md'))
-    # Also check root
-    modules.extend(library_dir.glob('*.md'))
-    return modules
+    for base in (library_dir / 'modules', library_dir):
+        for subdir in ['foundation', 'shared', 'specialized']:
+            subpath = base / subdir
+            if subpath.exists():
+                modules.extend(subpath.glob('*.md'))
+    return sorted(set(modules))
 
 
 def main():
