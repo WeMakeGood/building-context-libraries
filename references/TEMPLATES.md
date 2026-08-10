@@ -346,7 +346,8 @@ Each section was committed to a Section Plan (Phase 4, Step 5) before being writ
 - The shape (reasoning context | decision framework | prescriptive rule | cross-reference | reach-beyond signal)
 - The owned content the section needs (with use-shape from the proposal's Ownership and Use-Shape table)
 - The source patterns the section encodes
-- The extracted reasoning from any quote or named-individual content (not the quote, not the name)
+- For reported speech or named individuals: the extracted reasoning (not the speaker framing, not the name)
+- For the organization's own terms: the language preserved verbatim, inside instruction shape
 
 Verify after writing: each section reflects what the plan committed to. If a section drifts to a different shape, the upstream plan was wrong — redo the plan, do not edit the prose.
 
@@ -757,7 +758,7 @@ PHASE 4 RULES (embedded for compaction defense):
 - Per-module protocol (PHASE_4_BUILD.md) has 7 steps. The Substantive Source Surface (Step 4) and Section Plan (Step 5) are planning artifacts the agent commits to BEFORE writing prose. Do not skip them.
 - Re-read sources in the same turn you write each module.
 - Use the Ownership and Use-Shape table above. Every section that needs owned content uses the committed shape — cross-reference, subset, invocation by name, or reach-beyond. Restatement is not one of the shapes.
-- Quotes and named individuals from sources do not appear in modules. Extract the reasoning before generating, in the Section Plan. Quote-extraction is the default path.
+- Reported speech and named individuals do not appear in modules. Extract the reasoning before generating, in the Section Plan. The organization's own terminology is preserved verbatim inside instruction shape when the plan commits to it.
 - Modules tell the agent when to reach beyond themselves — load addenda, invoke skills, or ask the user.
 - Token budget is room for useful content, not a ceiling.
 - When a module fails self-check or user review, follow the failure-recovery protocol (PHASE_4_BUILD.md). Diagnose the upstream planning gap; do not regenerate prose from scratch.

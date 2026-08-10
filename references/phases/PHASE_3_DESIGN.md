@@ -282,7 +282,7 @@ Steps 4 and 5 are planning artifacts the agent commits to BEFORE writing prose. 
 - Modules are read by a runtime agent that has no awareness of sources, the build, or the library.
 - Use the Ownership and Use-Shape table above. The table commits using modules to specific shapes; do not restate at write-time.
 - Use the Load-Discipline Classification table above when writing agent definitions. The table commits each (item, agent) pair to `always_load` or `conditional`; do not redecide at agent-write time. F0 and S0 are hard-rule `always_load` whenever they appear.
-- Quotes and named individuals from sources do not appear in modules. Extract reasoning before generating, in the Section Plan.
+- Reported speech and named individuals do not appear in modules. Extract reasoning before generating, in the Section Plan. The organization's own terminology is preserved verbatim when the plan commits to it.
 - [PROPOSED] marks inferences. [HIGH-STAKES] marks exact-copy content. Both removed before delivery.
 - Token budget is room for useful content, not a ceiling. Under-budget modules need more depth.
 - When a module fails self-check or user review, follow the failure-recovery protocol. Diagnose the upstream planning gap; do not regenerate prose from scratch.

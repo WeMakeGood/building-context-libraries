@@ -59,6 +59,12 @@ Metaprompting equips the agent to think like someone from the organization. It i
 
 4. **Reaching beyond modules** — The agent should recognize when it needs something modules don't provide: specific data (load an addendum), a capability (invoke a skill), or human judgment (ask the user). Modules that try to contain everything produce agents that never ask for help.
 
+5. **Naming and illustration** — What the organization calls a thing, in the words it uses, and the concrete instance that makes an abstract principle legible. This content is carried in the organization's own language rather than paraphrased. An agent that knows the organization calls a role "the fixer" can use the term; an agent handed a description of the role can only approximate it.
+
+**Why this is a distinct kind.** The other four carry reasoning the agent applies. This one carries the organization's idiom — the terms it uses for itself, its recurring frames, the illustration it reaches for when explaining. Paraphrasing it produces a description of a vocabulary rather than the vocabulary, and an agent cannot speak in a vocabulary it was only told about.
+
+**Scope.** Naming and illustration is a small fraction of any module. It does not license narrative, anecdote, or reportage — a preserved phrase appears *inside* instruction shape, not as a story about who said it. Named individuals stay out (see SKILL.md's rule): a runtime agent has no referent for a person, and proper nouns anchor prose rather than varying it.
+
 **The prescriptive-rule trap:** The default when writing modules is to convert every organizational pattern into "If X, do Y" rules. This feels like transformation because it's no longer raw content — but it produces agents that can only handle situations you enumerated. The better transformation is to capture *why* the organization does what it does, so the agent can reason about new situations the same way the organization would.
 
 ### Writing for LLM Consumption
@@ -168,7 +174,7 @@ Modules contain synthesized organizational knowledge — not source material. Tr
 - Signals for when to reach beyond modules — load addenda, invoke skills, or ask the user
 
 **Do NOT include:**
-- Verbatim quotes (synthesize the meaning instead)
+- Reported speech — "the team mentioned that," "they noted," quotes framed as things people said. Extract the reasoning the quote evidences and state it as instruction. (Preserving the organization's *terms* inside that instruction is a different move — see "Language the organization owns," below.)
 - Client names or specific testimonials
 - Step-by-step procedures (capture the reasoning and principles; the agent or a skill handles execution)
 - Historical context unless it explains current reasoning
@@ -195,6 +201,7 @@ Transcripts are the messiest source type. Machine transcription adds errors. Con
 - Principles and values expressed
 - Processes and approaches described
 - Organizational positions and stances
+- **Distinctive terminology and self-characterization** — what the organization calls itself, its roles, its methods; recurring frames it returns to; the concrete illustration it reaches for when explaining. Keep these in the organization's words. This is the one category where the phrasing *is* the content: a term paraphrased is a term lost, and an agent handed a description of a vocabulary cannot speak in it.
 
 **Example transformation:**
 
@@ -213,14 +220,26 @@ Client engagement principle: adapt approach to client's current AI maturity leve
 - Never open with jargon or comprehensive architecture — meet them where they are
 ```
 
-**NOT this (wrong — preserves conversational structure):**
+**NOT this (wrong — reported speech):**
 ```
 The team mentioned that they "really try to meet clients where they are" and
 believe in not "overwhelming them with technical jargon." They noted that
 "quick wins" are prioritized for clients "just starting out with AI."
 ```
 
-The wrong example is useless to an LLM agent — it's just transcription with quotation marks. The correct example provides actionable guidance.
+**Also NOT this (wrong — flattened):**
+```
+Client engagement principle: calibrate the engagement approach to the client's
+current level of AI maturity. For clients at an early stage, prioritize
+achievable initial outcomes and reduce technical complexity in early
+communications.
+```
+
+**What separates the three.** The reported-speech version fails because of its *framing* — "the team mentioned," "they noted." A runtime agent has no team to refer to and no conversation to have been present at. Reported speech is the defect, not the quotation marks.
+
+The flattened version fails differently, and more quietly: it says the same thing in nobody's words. "Meet them where they are" and "quick wins" are how this organization talks; "calibrate the engagement approach" and "achievable initial outcomes" are how a model talks. An agent given the second cannot produce the first.
+
+The correct version keeps both phrases and drops the framing. **The organization's terms appear inside instruction shape** — no attribution, no speaker, no reportage. That is what preserved language looks like: not a quote in a module, but the module written in the vocabulary the organization actually uses.
 
 ### Converting Time Spans to Dates
 
@@ -244,7 +263,7 @@ When you can't determine the exact date, calculate from the source document's da
 
 ### Transforming Quotes, Case Studies, and Process Documents
 
-**Quotes** are evidence — they inform what goes in modules, but aren't copied directly. Extract the practice the quote proves exists.
+**Quotes** are evidence of a practice — extract the practice the quote proves exists, and drop the speaker framing. Where the quote also carries the organization's own term for something, that term is preserved verbatim inside the instruction (see "What to extract").
 
 **Case studies** contain methodology patterns. Extract the pattern ("We used X approach for Y situation"), leave out client names, specific metrics, testimonials, and timeline details.
 
