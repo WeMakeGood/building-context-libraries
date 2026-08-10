@@ -39,10 +39,29 @@ Each migration has: a name, a from-version, a to-version, what triggers it, and 
 |------|-----|----------------|---------|
 | 1.4.x | 1.5.0 | `agent-manifest-load-discipline` | Agent manifests use tier-grouped `modules:` (foundation/shared/specialized) and separate `addenda:` |
 | 1.5.x | 1.6.0 | `agent-include-and-bundles` | Agent files use `always_load:` / `conditional:` YAML frontmatter blocks |
-| 1.6.x | 1.7.0 | `guardrails-versioning` | Library has `modules/foundation/G1_agent_behavioral_standards.md` but no `guardrails.lock` at the root (hand-owned guardrails, not yet a versioned dependency) |
+| 1.6.x | 1.7.0 | `guardrails-versioning` | Library has a hand-owned behavioral-standards module (`F0_` pre-rename, `G1_` after) in `modules/foundation/` but no `guardrails.lock` at the root (hand-owned guardrails, not yet a versioned dependency) |
 | 1.7.x | 1.8.0 | `g2-backstop-splice` | Build-state records a skill/script version behind 1.8.0 (the generic tooling-stale signal — no artifact-shape change; the 1.8 script adds G2-backstop splice support and the `--check` upstream-newer notice) |
+| 1.9.x | 1.10.0 | `guardrail-g-namespace` | `guardrails.lock` declares `F0`, `S0`, or `S0_BACKSTOP` keys, and/or `modules/foundation/F0_agent_behavioral_standards.md` / `modules/shared/S0_natural_prose_standards.md` exist |
 
 When a new migration ships, add a row above. Migrations below this point are the actual migration content.
+
+### `guardrail-g-namespace` (1.9.x → 1.10.0)
+
+The guardrail modules were renamed upstream: `F0` → `G1`, `S0` → `G2`, `S0_BACKSTOP` → `G2_BACKSTOP`. The `F`/`S` prefixes were context-library tier markers that meant nothing in the guardrails repo and collided with libraries using `F`/`S`/`D` for their own modules.
+
+**This migration is optional in the strict sense** — the upstream `f0-v*` and `s0-v*` tags were retained, so an un-migrated lock keeps resolving successfully. It resolves *silently*, though: nothing tells the library that newer versions exist under different keys, because the old tags stop at F0 2.1.0 and S0 2.0.1. A library that never migrates is pinned to the pre-rename line forever.
+
+**Steps:**
+
+1. In `guardrails.lock`, rename the keys in both `declared` and `resolved`: `F0` → `G1`, `S0` → `G2`, `S0_BACKSTOP` → `G2_BACKSTOP`. Set versions to `G1: 3.0.0`, `G2: 3.0.0`, `G2_BACKSTOP: 2.0.0` — content-identical to F0 2.1.0 / S0 2.0.1 / backstop 1.1.0, so this is zero-behavior-change.
+2. Update the `vendored:` and `spliced_into:` paths to the new filenames. **Keep the tier directories** — `modules/foundation/` and `modules/shared/` are the library's namespace, not the guardrails repo's, and the rename does not touch them.
+3. Rename the vendored module files on disk to match.
+4. Update every reference to the old identifiers across `modules/`, `agents/`, and `addenda/` — including `@`-include directives in Required Reading, which break silently if the path is wrong.
+5. Re-vendor the build script from the skill's `templates/build-deploy-bundles.py` (1.10.0+ knows the new constants; earlier versions look for `S0_backstop.md` upstream and fail).
+6. Run `--resolve-guardrails` and confirm the splice lands: the vendored G2 file should contain the backstop body between its `BACKSTOP:BEGIN/END` markers.
+7. Run `validate_library.py` and confirm it still passes.
+
+**Verification:** `--resolve-guardrails` prints a migration notice whenever it sees pre-rename keys. Its absence after migration is the signal that step 1 took.
 
 **Libraries on pre-1.5 versions** run all applicable migrations in sequence: `agent-manifest-load-discipline` (1.4.x → 1.5.0), then `agent-include-and-bundles` (1.5.x → 1.6.0), then `guardrails-versioning` (1.6.x → 1.7.0). The bootstrap detects each signal and presents the migration plan as a single user-facing operation — internally it's separate migrations applied in order, which preserves the append-only architecture.
 
@@ -333,7 +352,7 @@ Backup: <OUTPUT_PATH>/_pre_migration_backup/
 ## Migration: guardrails-versioning (1.6.x → 1.7.0)
 
 **Trigger (either):**
-- **(a) Not yet converted:** the library has `modules/foundation/G1_agent_behavioral_standards.md` but no `guardrails.lock` at its root — guardrails are hand-owned copies, not a versioned dependency. Run the full migration (M3.1–M3.7).
+- **(a) Not yet converted:** the library has a hand-owned behavioral-standards module in `modules/foundation/` (`F0_agent_behavioral_standards.md` pre-rename, `G1_` after) but no `guardrails.lock` at its root — guardrails are hand-owned copies, not a versioned dependency. Run the full migration (M3.1–M3.7).
 - **(b) Converted but tooling stale:** the library already has a `guardrails.lock` and vendored guardrails, but its build-state records a script/skill version behind the running skill (or its on-disk `scripts/build-deploy-bundles.py --version` is behind). Only the vendored script needs refreshing. Run the **script-refresh-only path**: skip M3.1–M3.3 and M3.5 (the lock and vendored modules are already correct), run **M3.4** (refresh the script + update build-state versions), then **M3.6** (rebuild bundles) and **M3.7** (log). This is a legitimate migration whose only effect is bringing the version-locked script current.
 
 **What this migration does:** For case (a), converts the library from owning hand-copied G1/G2 modules to consuming them as a pinned, vendored dependency from `makegood-guardrails` — introduces `guardrails.lock`, refreshes the build script, and re-vendors G1/G2 at the version the library already effectively runs, so it is **zero-behavior-change**. For case (b), refreshes only the version-locked build script. In neither case does the migration change which guardrail *version* the agents run; adopting a newer version (e.g. for a new process gate) is a separate, deliberate `--update-guardrails` afterward.

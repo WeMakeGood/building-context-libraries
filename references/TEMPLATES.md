@@ -97,7 +97,8 @@ Records which skill version produced this library's artifacts and which version 
 - Agent files in `<OUTPUT_PATH>/agents/` whose frontmatter uses `modules:` with `foundation:` / `shared:` / `specialized:` subkeys, or has a top-level `addenda:` list (pre-1.5 tier-grouped format)
 - Agent files whose frontmatter has `always_load:` and/or `conditional:` YAML blocks (1.5 manifest format — needs migration to 1.6's `@`-include + table shape)
 - Agent files missing a `## Required Reading` section with `@`-include directives (any pre-1.6 format)
-- A `modules/foundation/G1_agent_behavioral_standards.md` present with NO `guardrails.lock` at the library root (pre-1.7 hand-owned guardrails — needs migration to the versioned-dependency system)
+- A hand-owned behavioral-standards module in `modules/foundation/` (`F0_agent_behavioral_standards.md` pre-rename, `G1_` after) with NO `guardrails.lock` at the library root (pre-1.7 hand-owned guardrails — needs migration to the versioned-dependency system)
+- `guardrails.lock` declaring `F0`, `S0`, or `S0_BACKSTOP` keys, or `F0_`/`S0_`-prefixed files under `modules/` (pre-1.10 guardrail naming — the upstream modules are now `G1`/`G2`; the old tags still resolve, so this is silent rather than broken)
 - build-state records a **Built with skill version** or **Vendored build-deploy-bundles.py version** behind the running skill — OR build-state has no Skill & Tooling Version block at all (pre-1.7 build-state). The library's vendored build script is stale even if its artifact shapes are current; a migration refreshes it. (Confirm the on-disk script version with `<OUTPUT_PATH>/scripts/build-deploy-bundles.py --version` if build-state's record is absent or suspect.)
 - Any other format mismatch between artifacts on disk and the current skill version's expected shapes
 

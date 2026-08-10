@@ -790,8 +790,15 @@ def main() -> int:
                 print("  guardrails:")
                 for level, msg in g_messages:
                     print(f"    [{level}] {msg}")
-            if not any(level == "DRIFT" for level, _ in g_messages):
+            # Only claim a clean guardrail check when one actually ran. A WARN
+            # can mean the check was skipped (missing PyYAML, unreachable
+            # source), and printing [ok] under it reports a pass for work that
+            # never happened.
+            blocked = any(level in ("DRIFT", "WARN") for level, _ in g_messages)
+            if not blocked:
                 print("  [ok] guardrails match locked versions")
+            elif not any(level == "DRIFT" for level, _ in g_messages):
+                print("  [--] guardrail check did not run (see warning above)")
 
         drift = []
         for agent_path in agent_paths:

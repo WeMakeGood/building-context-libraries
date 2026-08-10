@@ -10,7 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Guardrail keys renamed: F0 → G1, S0 → G2, S0_BACKSTOP → G2_BACKSTOP.** The F/S prefixes were context-library tier markers that meant nothing in the guardrails repo and collided with libraries using F/S/D for their own modules. `build-deploy-bundles.py` constants, the lock template, the vendored reference copies, and all skill prose move to the new names. `tag_for()` needed no change — it derives tags from the lock key mechanically.
 - **Vendored paths keep their tier directories** (`modules/foundation/`, `modules/shared/`). Those are the *library's* namespace, not the guardrails repo's, and the rename does not touch them.
 
+### Fixed
+- **`--check` no longer reports `[ok] guardrails match locked versions` when the check did not run.** The guardrail check requires PyYAML; without it the run printed a `[WARN]` and then the `[ok]` line anyway, because the all-clear tested only for `DRIFT`. On a machine where `python3` resolves to a Homebrew interpreter without PyYAML — while the system interpreter has it — this reported a clean guardrail state that had never been verified. A skipped check now prints `[--] guardrail check did not run`.
+- **Migration detection strings no longer use post-rename filenames to detect pre-rename libraries.** The 1.10.0 rename sweep replaced `F0_agent_behavioral_standards.md` with `G1_` inside the 1.6→1.7 migration trigger and the guardrails-versioning case description — both of which exist to detect libraries built *before* the rename, which have `F0_` files. Those triggers could no longer fire.
+
 ### Added
+- **`guardrail-g-namespace` migration (1.9.x → 1.10.0)** in `PHASE_M_MIGRATION.md`, with a bootstrap trigger for locks declaring `F0`/`S0`/`S0_BACKSTOP` keys. Optional in the strict sense — the retained tags keep old locks resolving — but a library that never migrates is pinned to the pre-rename line, since the old tags stop at F0 2.1.0 / S0 2.0.1.
 - **A migration notice for pre-rename locks.** The old `f0-v*` / `s0-v*` tags were deliberately retained so un-migrated libraries keep resolving — which means the rename is silent by default: a library pinned to F0 fetches successfully and never learns G1 exists. End-to-end testing confirmed this, contradicting the design note that predicted a loud failure. `--resolve-guardrails` now prints the old→new mapping once when it sees pre-rename keys, and stays quiet for migrated locks.
 
 ## [1.9.1] — 2026-08-10
