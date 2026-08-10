@@ -4,6 +4,15 @@ All notable changes to this skill are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this skill follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.0] — 2026-08-10
+
+### Changed
+- **Guardrail keys renamed: F0 → G1, S0 → G2, S0_BACKSTOP → G2_BACKSTOP.** The F/S prefixes were context-library tier markers that meant nothing in the guardrails repo and collided with libraries using F/S/D for their own modules. `build-deploy-bundles.py` constants, the lock template, the vendored reference copies, and all skill prose move to the new names. `tag_for()` needed no change — it derives tags from the lock key mechanically.
+- **Vendored paths keep their tier directories** (`modules/foundation/`, `modules/shared/`). Those are the *library's* namespace, not the guardrails repo's, and the rename does not touch them.
+
+### Added
+- **A migration notice for pre-rename locks.** The old `f0-v*` / `s0-v*` tags were deliberately retained so un-migrated libraries keep resolving — which means the rename is silent by default: a library pinned to F0 fetches successfully and never learns G1 exists. End-to-end testing confirmed this, contradicting the design note that predicted a loud failure. `--resolve-guardrails` now prints the old→new mapping once when it sees pre-rename keys, and stays quiet for migrated locks.
+
 ## [1.9.1] — 2026-08-10
 
 ### Changed

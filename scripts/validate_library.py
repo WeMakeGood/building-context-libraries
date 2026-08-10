@@ -236,7 +236,7 @@ def main():
 
     # 5. Agent instructions (standard guardrail modules are exempt)
     print("\n5. Agent Instructions Section")
-    guardrail_prefixes = ('F0_agent_behavioral_standards', 'S0_natural_prose_standards')
+    guardrail_prefixes = ('G1_agent_behavioral_standards', 'G2_natural_prose_standards')
     for m in modules:
         if m.get('error'):
             continue
