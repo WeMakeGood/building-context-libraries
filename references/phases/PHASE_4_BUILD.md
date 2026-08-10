@@ -224,7 +224,7 @@ Format (3–7 entries, depending on module size):
    Language to preserve: [the organization's own words for this, quoted exactly from the source — or "none" if the source states it in no distinctive way]
 ```
 
-**On `Language to preserve`:** where the source names something in its own idiom — what it calls a role, a method, a recurring frame — that phrasing is committed here and carried into the prose verbatim. An agent handed a paraphrase of a vocabulary cannot speak in it. Check the signal log's recurring-vocabulary entries when filling this field; terms that appear across multiple sources are the organization's, not one speaker's.
+**On `Language to preserve`:** where the source names something in its own idiom — what it calls a role, a method, a recurring frame — that phrasing is committed here and carried into the prose verbatim. An agent handed a paraphrase of a vocabulary cannot speak in it. Check the proposal's Terminology table first: terms marked "Carry through" are settled and are not candidates for paraphrase, and a term the user chose to drop stays out. For anything not in that table, check the signal log's recurring-vocabulary entries — terms appearing across multiple sources are the organization's, not one speaker's.
 
 Quote exactly and keep it short — a term or a clause, not a passage. "None" is a legitimate and common answer: most patterns are reasoning the source states in no particular way, and inventing distinctiveness where the source has none is worse than paraphrasing.
 

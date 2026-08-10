@@ -4,6 +4,20 @@ All notable changes to this skill are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this skill follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.1] — 2026-08-10
+
+### Changed
+- **The Ownership and Use-Shape table assigns where content lives; it does not rewrite the organization's vocabulary.** A rationale cell reading "source uses X (client-originated) — modules should express this as Y" reads as tidying, and Build follows it precisely: the organization's word never reaches a module, and no Build rule is violated because the substitution was authorized a phase earlier. Terminology substitution now fails the Phase 3 gate and goes to the user as an explicit question at STOP.
+- **"Client-originated" and "colloquial" describe a term's history, not its status.** Repetition across sources is what makes a term the organization's own — terms picked up from clients, a founder's earlier field, or a sector's shorthand are the organization's once it uses them.
+
+### Added
+- **A Terminology table in the proposal.** Recurring terms with the sources that evidence them, and a decision column defaulting to "Carry through." Populated from the signal log; read by Build's `Language to preserve` field. Any other decision is the user's, recorded with their reason.
+- **A STOP question surfacing recurring terms** for the user to rule on, asked only where there is a specific reason to question a term, with the reason named.
+- **New failure mode: Design-phase terminology substitution.** Recorded in `SKILL.md`'s failed-attempts.
+
+### Driven by
+The v1.9.0 test found the flattening instruction one phase upstream of the rules that were supposed to prevent it. In the Make Good library's proposal, an ownership-table note instructed Build to replace the organization's term for its own role with a generic phrase; the shipped module opens with that exact substitute. Build had not drifted — Design had decided, and Build executed correctly.
+
 ## [1.9.0] — 2026-08-10
 
 ### Changed

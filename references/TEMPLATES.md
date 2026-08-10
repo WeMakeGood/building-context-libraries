@@ -706,6 +706,21 @@ The bracketed placeholders are intentional — examples that name concrete conte
 
 Every row where Used By is non-empty must have a use-shape. A row without a use-shape is incomplete.
 
+**No row instructs Build to replace one of the organization's terms with a different phrase.** The table assigns where content lives; it does not rewrite vocabulary. A term proposed for replacement leaves the table and becomes an explicit question at the Phase 3 STOP — see the Terminology section below.
+
+## Terminology
+
+Terms the sources use repeatedly for the organization, its roles, and its methods. These carry into modules verbatim by default; Build's `Language to preserve` field draws on them.
+
+| Term | Evidenced in | Decision |
+|------|--------------|----------|
+| [term as the sources say it] | [source count or names, from the signal log] | Carry through |
+| [term the user chose to drop or replace] | [sources] | [What replaces it, and the user's stated reason] |
+
+Populated from the signal log's recurring-vocabulary entries. **"Carry through" is the default and needs no justification** — repetition across sources is what makes a term the organization's, whatever its origin. A term picked up from a client, a founder's previous field, or a sector's shorthand is the organization's once the organization uses it.
+
+Any other decision is the user's, made at the Phase 3 STOP, with their reason recorded here. Build reads this table; a term marked "Carry through" is not a candidate for paraphrase, and a term the user chose to drop stays out.
+
 ## Load-Discipline Classification
 
 For each (item, agent) pair where the item is in the agent's set, classify as `always_load` (governs every output that agent produces) or `conditional` (applies only in specific task/audience contexts). See ARCHITECTURE.md, "Load Discipline" for the classification rule.
@@ -758,6 +773,7 @@ PHASE 4 RULES (embedded for compaction defense):
 - Per-module protocol (PHASE_4_BUILD.md) has 7 steps. The Substantive Source Surface (Step 4) and Section Plan (Step 5) are planning artifacts the agent commits to BEFORE writing prose. Do not skip them.
 - Re-read sources in the same turn you write each module.
 - Use the Ownership and Use-Shape table above. Every section that needs owned content uses the committed shape — cross-reference, subset, invocation by name, or reach-beyond. Restatement is not one of the shapes.
+- Use the Terminology table above. Terms marked "Carry through" appear in modules as the organization says them.
 - Reported speech and named individuals do not appear in modules. Extract the reasoning before generating, in the Section Plan. The organization's own terminology is preserved verbatim inside instruction shape when the plan commits to it.
 - Modules tell the agent when to reach beyond themselves — load addenda, invoke skills, or ask the user.
 - Token budget is room for useful content, not a ceiling.

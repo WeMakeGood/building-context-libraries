@@ -93,6 +93,16 @@ Build the table in two passes:
 
 For each of these pairs in the proposed structure, specify the use-shape explicitly. Do not leave it for Build to decide.
 
+**The table assigns where content lives. It does not rewrite the organization's vocabulary.**
+
+A rationale note may say which module owns a term and how using modules incorporate it. A note that instructs Build to *replace* a term with a different phrase is a flattening decision, and it takes effect one phase before the Build rules that would otherwise prevent it.
+
+The failure looks reasonable in the table. A note reading *"source uses [term] (client-originated) — modules should express this as [substitute], not anchor the colloquial term"* reads as tidying, and Build follows it precisely: the organization's word for itself never reaches a module, and no rule at Build is violated because the substitution was already authorized.
+
+**A term the sources use repeatedly is the organization's, whatever its origin.** Terms picked up from clients, from a founder's earlier career, from a sector's shorthand — repetition across sources is what makes a term the organization's own, not where it started. "Colloquial" and "client-originated" describe a term's history, not its status.
+
+If a term genuinely should not appear in modules — it is genuinely a one-speaker idiosyncrasy, or it carries a meaning the organization is actively moving away from — that is a real decision and it needs the user's sign-off at the Phase 3 STOP, named explicitly rather than buried in a rationale cell. Do not decide it silently on Build's behalf.
+
 ### Audience Reasoning Check
 
 **Which modules govern how the agent interacts with people or produces content for them?** Those modules need audience needs reasoning — a framework for how the agent thinks about the humans on the other end.
@@ -313,6 +323,7 @@ Write to the build state:
 - F0_agent_behavioral_standards must be `always_load` in every agent that has it in their set.
 - S0_natural_prose_standards must be `always_load` in every agent that has it in their set.
 - Every conditional item must have a `load_when:` trigger meeting the Trigger Discipline (one axis, plain "when X" phrasing, right-side specificity — see ARCHITECTURE.md).
+- No rationale cell in the Ownership and Use-Shape table instructs Build to replace one of the organization's terms with a different phrase. Assigning where a term lives is the table's job; rewriting the vocabulary is not. Any term proposed for replacement comes out of the table and goes to the user as an explicit question at STOP.
 
 If any of these fail, fix before proceeding to STOP.
 
@@ -334,6 +345,7 @@ If any of these fail, fix before proceeding to STOP.
 - Are the agent definitions right — roles, module assignments, budget utilization?
 - Is the Ownership and Use-Shape table correct? Specifically: any content assigned to the wrong owner, any using module that should take a different shape, any shared content area missing from the table?
 - Any modules missing, or modules proposed that aren't needed?
+- **Any terms that should not carry into the modules?** Present the recurring terms the sources use — from the signal log's recurring-vocabulary entries — and ask directly. The default is that these carry through verbatim: they are how the organization talks about itself, and modules written without them produce agents that can describe the vocabulary but not use it. Ask only about terms there is a specific reason to question, and name the reason. If the answer is that a term should be dropped or replaced, record it in the proposal as a stated decision with the user's reason attached.
 - Ready to proceed to Build?
 
 **Generalization check (per F0_agent_behavioral_standards):**
