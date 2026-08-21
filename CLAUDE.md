@@ -12,13 +12,12 @@ The meaningful content of this skill is:
 
 - `SKILL.md` — the skill instructions Claude Code loads when the skill is invoked
 - `references/`, `scripts/`, `templates/` — supporting files SKILL.md references at runtime
-- `examples/` — representative output for users
 
 These are what users install and what gets vendored into the aggregator. Everything else (`README.md`, `CHANGELOG.md`, `LICENSE`, `.github/`, `.gitignore`) is downstream scaffolding — important for repo hygiene, but not what makes the skill work.
 
 ## Foundation standards
 
-@~/.claude/CLAUDE.md applies. The behavioral standards in F0 (sourcing, marking the move, reframing, second-order checks, generalization) govern any substantive edits to SKILL.md or references.
+@~/.claude/CLAUDE.md applies. The behavioral standards in G1 (sourcing, marking the move, reframing, second-order checks, generalization) govern any substantive edits to SKILL.md or references.
 
 When editing skill content, treat SKILL.md as a metaprompt — every sentence should change agent behavior, not describe behavior. If a sentence could be removed without changing what the agent does, it should be removed.
 
@@ -27,10 +26,11 @@ When editing skill content, treat SKILL.md as a metaprompt — every sentence sh
 When SKILL.md or supporting files change meaningfully:
 
 1. Update the relevant files
-2. Add a new `## [<version>] — <YYYY-MM-DD>` section to `CHANGELOG.md` describing what changed and why
-3. Commit with a message focused on the change to skill behavior, not the file edits
-4. Tag the release: `git tag -a v<version> -m "Release v<version>" && git push origin v<version>`
-5. The release workflow in `.github/workflows/release.yml` builds a ZIP and creates a GitHub release with notes from the CHANGELOG section
+2. **If `templates/build-deploy-bundles.py` changed, bump its `SCRIPT_VERSION` to the new skill version.** Libraries record the vendored script's `--version` in build-state, and the session bootstrap compares that record against the running skill to detect tooling drift. A stale constant makes a current library report as stale forever and makes a genuinely stale script undetectable — the signal fails in both directions. Verify: `grep SCRIPT_VERSION templates/build-deploy-bundles.py`
+3. Add a new `## [<version>] — <YYYY-MM-DD>` section to `CHANGELOG.md` describing what changed and why
+4. Commit with a message focused on the change to skill behavior, not the file edits
+5. Tag the release: `git tag -a v<version> -m "Release v<version>" && git push origin v<version>`
+6. The release workflow in `.github/workflows/release.yml` builds a ZIP and creates a GitHub release with notes from the CHANGELOG section
 
 Version bumps:
 - **Patch** (e.g., 1.0.1 → 1.0.2): typo fixes, doc-only edits, no behavioral change
