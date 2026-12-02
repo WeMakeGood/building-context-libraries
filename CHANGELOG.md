@@ -4,6 +4,11 @@ All notable changes to this skill are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this skill follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.1] — 2026-12-02
+
+### Changed
+- License copyright holder corrected to "Managed Word, LLC dba Make Good", the company's legal name. The license terms (MIT) are unchanged, and so is the skill.
+
 ## [1.11.0] — 2026-08-21
 
 This release carries two bodies of work. **Added**, **Changed**, and **Not included** cover closing a defect class the runtime-frame gate could not catch — synthesis discipline in the runtime files. **Audit fixes** covers a full audit of the skill against current Agent Skills best practices. Both ship together because neither had been tagged.
@@ -208,6 +213,7 @@ Two failed Phase 4 builds in production that exposed architectural failure modes
 
 ---
 
+[1.11.1]: https://github.com/WeMakeGood/building-context-libraries/releases/tag/v1.11.1
 [1.6.0]: https://github.com/WeMakeGood/building-context-libraries/releases/tag/v1.6.0
 [1.5.0]: https://github.com/WeMakeGood/building-context-libraries/releases/tag/v1.5.0
 [1.4.2]: https://github.com/WeMakeGood/building-context-libraries/releases/tag/v1.4.2
